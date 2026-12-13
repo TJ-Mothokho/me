@@ -1,12 +1,15 @@
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { Certifications } from './components/Certifications'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
 import { Hero } from './components/Hero'
+import { ProjectPage } from './components/ProjectPage'
 import { Projects } from './components/Projects'
 import { Section } from './components/Section'
 import { Skills } from './components/Skills'
 import data from './data/portfolio.json'
+import { useProjectRoute } from './router'
 import type { Portfolio, SectionConfig } from './types'
 
 const portfolio = data as Portfolio
@@ -22,6 +25,21 @@ const RENDERERS: Record<SectionConfig['id'], () => ReactNode> = {
 export default function App() {
   const sections = portfolio.sections.filter((s) => s.enabled)
   const email = portfolio.profile.links.find((l) => l.id === 'email')
+  const projectId = useProjectRoute()
+  const projectIndex = portfolio.projects.findIndex((p) => p.id === projectId)
+  const project = projectIndex >= 0 ? portfolio.projects[projectIndex] : null
+  const next = project && portfolio.projects.length > 1 ? portfolio.projects[(projectIndex + 1) % portfolio.projects.length] : null
+
+  useEffect(() => {
+    if (project) {
+      window.scrollTo(0, 0)
+      return
+    }
+    const id = window.location.hash.slice(1)
+    if (id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [project])
+
   return (
     <>
       <a className="skip" href="#main">
@@ -38,12 +56,18 @@ export default function App() {
         </ul>
       </nav>
       <main id="main">
-        <Hero profile={portfolio.profile} />
-        {sections.map((s) => (
-          <Section key={s.id} config={s}>
-            {RENDERERS[s.id]()}
-          </Section>
-        ))}
+        {project ? (
+          <ProjectPage project={project} next={next} />
+        ) : (
+          <>
+            <Hero profile={portfolio.profile} />
+            {sections.map((s) => (
+              <Section key={s.id} config={s}>
+                {RENDERERS[s.id]()}
+              </Section>
+            ))}
+          </>
+        )}
       </main>
       <footer className="footer">
         <p>

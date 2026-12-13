@@ -1,28 +1,31 @@
 import { formatRange } from '../lib'
+import { projectHref } from '../router'
 import type { Project } from '../types'
 import { Tags } from './Tags'
+
+export function ProjectCard({ project: p }: { project: Project }) {
+  return (
+    <a className="card" href={projectHref(p.id)}>
+      {p.image && <img className="card-image" src={p.image.src} alt={p.image.alt} loading="lazy" />}
+      <span className="entry-head">
+        <h3>{p.name}</h3>
+        {p.dates && <span className="when">{formatRange(p.dates.start, p.dates.end)}</span>}
+      </span>
+      <span className="card-summary">{p.summary}</span>
+      <Tags items={p.technologies} />
+      <span className="card-more">
+        Read the write-up <span aria-hidden="true">&rarr;</span>
+      </span>
+    </a>
+  )
+}
 
 export function Projects({ items }: { items: Project[] }) {
   return (
     <ul className="entries">
       {items.map((p) => (
-        <li key={p.id} className="entry">
-          <div className="entry-head">
-            <h3>{p.name}</h3>
-            {p.dates && <span className="when">{formatRange(p.dates.start, p.dates.end)}</span>}
-          </div>
-          <p>{p.summary}</p>
-          {p.details && <p className="muted">{p.details}</p>}
-          <Tags items={p.technologies} />
-          {p.links.length > 0 && (
-            <p className="entry-links">
-              {p.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
-                  {l.label}
-                </a>
-              ))}
-            </p>
-          )}
+        <li key={p.id}>
+          <ProjectCard project={p} />
         </li>
       ))}
     </ul>

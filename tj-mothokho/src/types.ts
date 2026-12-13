@@ -11,6 +11,7 @@ export interface Profile {
   location: string
   status: string
   summary: string[]
+  image: { src: string; alt: string }
   links: (Link & { id: string })[]
 }
 
@@ -21,11 +22,19 @@ export interface SectionConfig {
   enabled: boolean
 }
 
+export type Block =
+  | { type: 'heading'; text: string }
+  | { type: 'text'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'image'; src: string; alt: string; caption?: string }
+
 export interface Project {
   id: string
   name: string
   summary: string
   details?: string
+  image: { src: string; alt: string } | null
+  article: Block[]
   technologies: string[]
   dates: { start: string; end: string | null } | null
   links: Link[]

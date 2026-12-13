@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single-page React + Vite portfolio. All content lives in `src/data/portfolio.json`.
 
-Currently, two official plugins are available:
+## Edit content
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Profile photo:** put your photo in `public/` (for example `public/me.jpg`) and set `profile.image.src` to `/me.jpg`. A 4:5 portrait crops best.
+- **Sections:** add, edit or remove objects in `projects`, `experience`, `education`, `certifications` and `skills`. Set a section's `enabled` to `false` in `sections` to hide it.
+- **Dates:** `YYYY-MM`. A `null` end date shows as Present.
 
-## React Compiler
+## Project pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Every project opens at `#/projects/<id>`. Add to a project in `portfolio.json`:
 
-## Expanding the Oxlint configuration
+- `links`: for example `{ "label": "Repository", "url": "https://github.com/..." }` and `{ "label": "Live site", "url": "https://..." }`
+- `image`: optional card cover, `{ "src": "/projects/<id>/cover.png", "alt": "..." }`
+- `article`: the write-up, as a list of blocks:
+  - `{ "type": "heading", "text": "..." }`
+  - `{ "type": "text", "text": "..." }`
+  - `{ "type": "list", "items": ["...", "..."] }`
+  - `{ "type": "image", "src": "/projects/<id>/screen-1.png", "alt": "...", "caption": "..." }`
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Put screenshots in `public/projects/<id>/`.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Accent colour
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Change `--accent` (light and dark values) at the top of `src/index.css`.
+
+## Scripts
+
+`npm run dev`, `npm run build`, `npm run lint`
