@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "source": "Notion · Career HQ",
+    "dateFormat": "Dates use YYYY-MM. An empty or null end date means present. Add, edit or delete an object in any array and the page updates; set a section's enabled to false to hide it."
+  },
+  "profile": {
+    "name": "Tshiamo Mothokho",
+    "headline": "Graduate Software Developer · .NET & React · Azure & CI/CD",
+    "location": "Pretoria, Gauteng, South Africa",
+    "status": "Seeking intern, graduate programme and junior roles in software development, AI engineering and .NET, in any South African city.",
+    "summary": [
+      "I hold a Diploma in Information Technology (Software Development) from Nelson Mandela University, where I built a foundation in software engineering principles, clean architecture and scalable system design.",
+      "I have designed and deployed full-stack applications using C#, ASP.NET Core, React, SQL Server and Azure, with hands-on experience in RESTful API development, Clean Architecture and microservices, Docker and an Ocelot API gateway, CI/CD pipelines on Azure DevOps and GitHub, and Git.",
+      "I focus on maintainable, production-ready code and cloud-ready systems that are structured, testable and scalable."
+    ],
+    "links": [
+      { "id": "email", "label": "Email", "url": "mailto:tshiamomothokho@gmail.com" },
+      { "id": "github", "label": "GitHub", "url": "https://github.com/tj-mothokho" },
+      { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/tj-mothokho" }
+    ]
+  },
+  "sections": [
+    { "id": "projects", "title": "Projects", "figure": "hub", "enabled": true },
+    { "id": "experience", "title": "Experience", "figure": "branches", "enabled": true },
+    { "id": "education", "title": "Education", "figure": "stack", "enabled": true },
+    { "id": "certifications", "title": "Certifications", "figure": "padlock", "enabled": true },
+    { "id": "skills", "title": "Skills", "figure": null, "enabled": true }
+  ],
+  "projects": [
+    {
+      "id": "atlegang-medicare",
+      "name": "Atlegang Medicare",
+      "summary": "A ward management system.",
+      "technologies": ["C#", "ASP.NET Core", "ASP.NET Web API", "MS SQL DB"],
+      "dates": null,
+      "links": []
+    },
+    {
+      "id": "diamond-dataset-analysis",
+      "name": "Diamond Dataset Analysis",
+      "summary": "Simple and multiple linear regression analysis of the seaborn diamonds dataset, written in Python.",
+      "details": "Built by following Murach's Python for Data Analysis as a guideline and applying its techniques.",
+      "technologies": ["Python"],
+      "dates": null,
+      "links": []
+    }
+  ],
+  "experience": [
+    {
+      "id": "kodland-game-design-tutor",
+      "role": "Game Design Tutor for Children",
+      "organisation": "Kodland",
+      "type": "Part-time",
+      "location": "Remote",
+      "start": "2026-07",
+      "end": null,
+      "summary": "Teaches game development to students aged 8 to 12 using Roblox Studio. Students graduate at the end of the course, and several have published games on Roblox with my help and tutoring.",
+      "highlights": [
+        "Ran interactive 3D game development sessions in Roblox Studio, teaching core programming logic and scripting through hands-on coding and real-time guidance.",
+        "Guided project-based learning from first concept to published game, covering unique 3D models and working game environments.",
+        "Found and fixed syntax and logic errors with students as they worked, using active monitoring and metalinguistic feedback to build independent problem solving."
+      ],
+      "technologies": ["Roblox Studio"]
+    },
+    {
+      "id": "upwork-freelance-software-engineer",
+      "role": "Freelance Software Engineer",
+      "organisation": "Upwork",
+      "type": "Freelance",
+      "location": "Remote",
+      "start": "2025-06",
+      "end": "2026-04",
+      "summary": "Completed 2 freelance projects, both rated 5 stars.",
+      "highlights": [
+        "Developed an ASP.NET Web API that performs basic data analysis on a CSV file uploaded by the user.",
+        "Supplied data used to train a voice detection model for a Japanese company."
+      ],
+      "technologies": ["ASP.NET Web API"],
+      "links": [
+        { "label": "Upwork profile", "url": "https://www.upwork.com/freelancers/~011a0e86c1092c19f1" }
+      ]
+    },
+    {
+      "id": "nmu-first-year-success-buddy",
+      "role": "First Year Success Buddy",
+      "organisation": "Nelson Mandela University",
+      "type": "Contract",
+      "location": "Port Elizabeth, Eastern Cape",
+      "start": "2023-01",
+      "end": "2023-03",
+      "highlights": [
+        "Helped first-year students adjust to university life and develop a sense of belonging.",
+        "Encouraged perseverance and success through regular check-ins by email, WhatsApp and in person."
+      ],
+      "technologies": []
+    },
+    {
+      "id": "thorntree-teaching-assistant",
+      "role": "Teaching Assistant",
+      "organisation": "Thorntree Primary School",
+      "type": "Contract",
+      "location": "Soshanguve, Gauteng",
+      "start": "2021-08",
+      "end": "2022-03",
+      "highlights": [
+        "Supported classroom management by assisting the primary teacher in keeping a productive learning environment.",
+        "Used Microsoft Word, Excel and PowerPoint to prepare student materials, record attendance and organise daily data.",
+        "Helped enforce COVID-19 protocols, including masks, sanitising and social distancing."
+      ],
+      "technologies": ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"]
+    }
+  ],
+  "education": [
+    {
+      "id": "nmu-diploma-it",
+      "institution": "Nelson Mandela University",
+      "qualification": "Diploma in Information Technology",
+      "field": "Software Development",
+      "start": "2022-02",
+      "end": "2024-12",
+      "grade": "75% overall",
+      "distinctions": ["Cum laude"],
+      "awards": [
+        "Student Merit Award Bursary, Feb 2024",
+        "Student Merit Award Bursary, Feb 2023"
+      ],
+      "notes": "Graduated April 2025."
+    },
+    {
+      "id": "cisco-intro-cybersecurity",
+      "institution": "Cisco Networking Academy",
+      "qualification": "Introduction to Cybersecurity",
+      "start": "2022-07",
+      "end": "2022-12",
+      "notes": "One of two Cisco certificates earned alongside the diploma."
+    }
+  ],
+  "certifications": [
+    {
+      "id": "azure-fundamentals",
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "issuer": "Microsoft",
+      "issued": "2026-06",
+      "expires": null,
+      "credentialId": "D19BABE21313574C",
+      "url": "https://learn.microsoft.com/en-gb/users/tshiamomothokho-9046/credentials/d19babe21313574c"
+    }
+  ],
+  "skills": [
+    { "id": "csharp", "name": "C#", "category": "Languages" },
+    { "id": "javascript", "name": "JavaScript", "category": "Languages" },
+    { "id": "python", "name": "Python", "category": "Languages" },
+    { "id": "sql", "name": "SQL", "category": "Languages" },
+    { "id": "aspnet-core", "name": "ASP.NET Core", "category": "Frameworks" },
+    { "id": "aspnet", "name": "ASP.NET", "category": "Frameworks" },
+    { "id": "aspnet-web-api", "name": "ASP.NET Web API", "category": "Frameworks" },
+    { "id": "react", "name": "React", "category": "Frameworks" },
+    { "id": "sql-server", "name": "SQL Server", "category": "Data" },
+    { "id": "rest", "name": "RESTful API development", "category": "Architecture" },
+    { "id": "clean-architecture", "name": "Clean Architecture & Microservices", "category": "Architecture" },
+    { "id": "ocelot", "name": "API Gateway (Ocelot)", "category": "Architecture" },
+    { "id": "azure", "name": "Azure", "category": "Cloud & DevOps" },
+    { "id": "docker", "name": "Docker", "category": "Cloud & DevOps" },
+    { "id": "cicd", "name": "CI/CD pipelines (Azure DevOps & GitHub)", "category": "Cloud & DevOps" },
+    { "id": "git", "name": "Git", "category": "Cloud & DevOps" }
+  ]
+}

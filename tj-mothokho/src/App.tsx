@@ -1,122 +1,61 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import type { ReactNode } from 'react'
+import { Certifications } from './components/Certifications'
+import { Education } from './components/Education'
+import { Experience } from './components/Experience'
+import { Hero } from './components/Hero'
+import { Projects } from './components/Projects'
+import { Section } from './components/Section'
+import { Skills } from './components/Skills'
+import data from './data/portfolio.json'
+import type { Portfolio, SectionConfig } from './types'
 
-function App() {
-  const [count, setCount] = useState(0)
+const portfolio = data as Portfolio
 
+const RENDERERS: Record<SectionConfig['id'], () => ReactNode> = {
+  projects: () => <Projects items={portfolio.projects} />,
+  experience: () => <Experience items={portfolio.experience} />,
+  education: () => <Education items={portfolio.education} />,
+  certifications: () => <Certifications items={portfolio.certifications} />,
+  skills: () => <Skills items={portfolio.skills} />,
+}
+
+export default function App() {
+  const sections = portfolio.sections.filter((s) => s.enabled)
+  const email = portfolio.profile.links.find((l) => l.id === 'email')
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <nav className="nav" aria-label="Sections">
+        <span className="nav-name">{portfolio.profile.name}</span>
+        <ul>
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`}>{s.title}</a>
             </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          ))}
+        </ul>
+      </nav>
+      <main id="main">
+        <Hero profile={portfolio.profile} />
+        {sections.map((s) => (
+          <Section key={s.id} config={s}>
+            {RENDERERS[s.id]()}
+          </Section>
+        ))}
+      </main>
+      <footer className="footer">
+        <p>
+          {portfolio.profile.location}
+          {email && (
+            <>
+              {' \u00b7 '}
+              <a href={email.url}>{email.url.replace('mailto:', '')}</a>
+            </>
+          )}
+        </p>
+      </footer>
     </>
   )
 }
-
-export default App
