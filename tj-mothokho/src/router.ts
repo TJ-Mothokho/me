@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const PREFIX = '#/projects/'
+const PREFIX = '#project-'
 
 export function projectHref(id: string): string {
   return `${PREFIX}${id}`

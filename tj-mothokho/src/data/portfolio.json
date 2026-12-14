@@ -18,7 +18,11 @@
       { "id": "email", "label": "Email", "url": "mailto:tshiamomothokho@gmail.com" },
       { "id": "github", "label": "GitHub", "url": "https://github.com/tj-mothokho" },
       { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/tj-mothokho" }
-    ]
+    ],
+    "image": {
+      "src": "/profile-placeholder.svg",
+      "alt": "Portrait of Tshiamo Mothokho"
+    }
   },
   "sections": [
     { "id": "projects", "title": "Projects", "figure": "hub", "enabled": true },
@@ -32,18 +36,22 @@
       "id": "atlegang-medicare",
       "name": "Atlegang Medicare",
       "summary": "A ward management system.",
-      "technologies": ["C#", "ASP.NET Core", "ASP.NET Web API", "MS SQL DB"],
+      "technologies": [ "C#", "ASP.NET Core", "ASP.NET Web API", "MS SQL DB" ],
       "dates": null,
-      "links": []
+      "links": [],
+      "article": [],
+      "image": null
     },
     {
       "id": "diamond-dataset-analysis",
       "name": "Diamond Dataset Analysis",
       "summary": "Simple and multiple linear regression analysis of the seaborn diamonds dataset, written in Python.",
       "details": "Built by following Murach's Python for Data Analysis as a guideline and applying its techniques.",
-      "technologies": ["Python"],
+      "technologies": [ "Python" ],
       "dates": null,
-      "links": []
+      "links": [],
+      "article": [],
+      "image": null
     }
   ],
   "experience": [
@@ -61,7 +69,7 @@
         "Guided project-based learning from first concept to published game, covering unique 3D models and working game environments.",
         "Found and fixed syntax and logic errors with students as they worked, using active monitoring and metalinguistic feedback to build independent problem solving."
       ],
-      "technologies": ["Roblox Studio"]
+      "technologies": [ "Roblox Studio" ]
     },
     {
       "id": "upwork-freelance-software-engineer",
@@ -76,9 +84,12 @@
         "Developed an ASP.NET Web API that performs basic data analysis on a CSV file uploaded by the user.",
         "Supplied data used to train a voice detection model for a Japanese company."
       ],
-      "technologies": ["ASP.NET Web API"],
+      "technologies": [ "ASP.NET Web API" ],
       "links": [
-        { "label": "Upwork profile", "url": "https://www.upwork.com/freelancers/~011a0e86c1092c19f1" }
+        {
+          "label": "Upwork profile",
+          "url": "https://www.upwork.com/freelancers/~011a0e86c1092c19f1"
+        }
       ]
     },
     {
@@ -108,7 +119,7 @@
         "Used Microsoft Word, Excel and PowerPoint to prepare student materials, record attendance and organise daily data.",
         "Helped enforce COVID-19 protocols, including masks, sanitising and social distancing."
       ],
-      "technologies": ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"]
+      "technologies": [ "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint" ]
     }
   ],
   "education": [
@@ -120,11 +131,8 @@
       "start": "2022-02",
       "end": "2024-12",
       "grade": "75% overall",
-      "distinctions": ["Cum laude"],
-      "awards": [
-        "Student Merit Award Bursary, Feb 2024",
-        "Student Merit Award Bursary, Feb 2023"
-      ],
+      "distinctions": [ "Cum laude" ],
+      "awards": [ "Student Merit Award Bursary, Feb 2024", "Student Merit Award Bursary, Feb 2023" ],
       "notes": "Graduated April 2025."
     },
     {
